@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/inicio"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Publicación</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="formularioAviso">
+    
+    <ion-item counter="true">
+      <ion-label position="stacked">Título</ion-label>
+      <ion-input formControlName="titulo" placeholder="Ej: Mascota perdida"></ion-input>
+    </ion-item>
+    <div class="error" *ngIf="formularioAviso.get('titulo')?.invalid && formularioAviso.get('titulo')?.touched">
+      <small *ngIf="formularioAviso.get('titulo')?.errors?.['required']">El título es obligatorio.</small>
+      <small *ngIf="formularioAviso.get('titulo')?.errors?.['minlength']">Mínimo 5 caracteres.</small>
+    </div>
+
+    <div class="ion-text-center ion-margin-top">
+      <ion-button (click)="tomarFoto()" color="dark">
+        <ion-icon slot="start" name="camera-outline"></ion-icon>
+        FOTOGRAFÍA
+      </ion-button>
+      
+      <div *ngIf="fotoCapturada" class="ion-margin-top">
+        <img [src]="fotoCapturada" style="max-height: 200px; border-radius: 10px;">
+      </div>
+    </div>
+
+    <ion-item counter="true" class="ion-margin-top">
+      <ion-label position="stacked">Descripción</ion-label>
+      <ion-textarea formControlName="descripcion" placeholder="Cuenta lo que pasó..."></ion-textarea>
+    </ion-item>
+    <div class="error" *ngIf="formularioAviso.get('descripcion')?.invalid && formularioAviso.get('descripcion')?.touched">
+      <small *ngIf="formularioAviso.get('descripcion')?.errors?.['required']">La descripción es obligatoria.</small>
+      <small *ngIf="formularioAviso.get('descripcion')?.errors?.['minlength']">Mínimo 20 caracteres.</small>
+    </div>
+
+    <ion-button expand="block" (click)="guardar()" [disabled]="formularioAviso.invalid" class="ion-margin-top">
+      GUARDAR
+    </ion-button>
+
+  </form>
+</ion-content>

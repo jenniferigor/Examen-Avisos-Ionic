@@ -1,0 +1,27 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Avisos Comunitarios</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  
+  <ion-list lines="none">
+    <app-item-aviso 
+      *ngFor="let a of listaAvisos" 
+      [aviso]="a" 
+      (eliminar)="confirmarEliminacion($event)">
+    </app-item-aviso>
+  </ion-list>
+
+  <div *ngIf="listaAvisos.length === 0" class="ion-text-center ion-margin-top">
+    <p style="color: #666;">No hay avisos guardados.</p>
+    <p style="color: #666;">Usa el botón + para crear uno.</p>
+  </div>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="irANuevoAviso()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
